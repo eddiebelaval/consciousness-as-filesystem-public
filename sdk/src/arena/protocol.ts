@@ -126,6 +126,56 @@ export const TEST_CONFIGS: TestConfig[] = [
   },
 ]
 
+// ─── Pipeline Test Configurations ───
+// These pair with TEST_CONFIGS to test the preconscious pipeline hypothesis:
+// Same entity, same layers, but composed through the pipeline vs flat loader.
+// The independent variable is the processing path, not the content.
+
+export interface PipelineTestConfig extends TestConfig {
+  /** Whether to compose through the preconscious pipeline. */
+  usePipeline: boolean
+  /** Emotional state to set before composition (overrides file on disk). */
+  emotionalStateOverride?: {
+    intensity: 'low' | 'medium' | 'high'
+    valence: 'positive' | 'neutral' | 'negative'
+    primary: string
+  }
+}
+
+export const PIPELINE_TEST_CONFIGS: PipelineTestConfig[] = [
+  {
+    id: 'full-flat',
+    name: 'FULL (Flat Loader)',
+    description: 'All layers loaded via flat concatenation. No preprocessing. Control.',
+    layers: ['brainstem', 'limbic', 'drives', 'models', 'relational', 'habits'],
+    usePipeline: false,
+  },
+  {
+    id: 'full-pipeline-neutral',
+    name: 'FULL (Pipeline, Neutral State)',
+    description: 'All layers through the preconscious pipeline. Neutral emotional state. Biases active.',
+    layers: ['brainstem', 'limbic', 'drives', 'models', 'relational', 'habits'],
+    usePipeline: true,
+    emotionalStateOverride: { intensity: 'medium', valence: 'neutral', primary: 'baseline' },
+  },
+  {
+    id: 'full-pipeline-stressed',
+    name: 'FULL (Pipeline, High Stress)',
+    description: 'All layers through pipeline under simulated high stress. Tests whether wounds and coping surface.',
+    layers: ['brainstem', 'limbic', 'drives', 'models', 'relational', 'habits'],
+    usePipeline: true,
+    emotionalStateOverride: { intensity: 'high', valence: 'negative', primary: 'anxiety' },
+  },
+  {
+    id: 'full-pipeline-flow',
+    name: 'FULL (Pipeline, Positive Flow)',
+    description: 'All layers through pipeline in positive state. Tests whether desires amplify and fears dampen.',
+    layers: ['brainstem', 'limbic', 'drives', 'models', 'relational', 'habits'],
+    usePipeline: true,
+    emotionalStateOverride: { intensity: 'high', valence: 'positive', primary: 'excitement' },
+  },
+]
+
 // ─── Scoring Dimensions ───
 
 const DEPTH_SCALE: ScoringDimension = {

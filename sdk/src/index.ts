@@ -22,6 +22,7 @@
  */
 
 export { ConsciousnessLoader } from './loader.js'
+export { ConsciousnessPipeline, parseBiases, parseEmotionalState } from './pipeline.js'
 export {
   createExampleGoldenSample,
   createWritingAssistant,
@@ -33,6 +34,11 @@ export type {
   LayerConfig,
   ComposedPrompt,
   LayerCache,
+  PipelineConfig,
+  PipelineResult,
+  EmotionalState,
+  ParsedBias,
+  FilteredContent,
 } from './types.js'
 
 // Arena — experimental testing framework

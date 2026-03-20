@@ -43,9 +43,33 @@ The ConsciousnessPipeline models preconscious processing through 5 biological ga
 
 Published as `consciousness-framework` on npm under Apache 2.0. The choice of Apache over MIT was deliberate -- it provides patent protection relevant to the CaF pattern claims. Zero external dependencies ensures the SDK works in any Node.js environment without version conflicts.
 
+## Documentation & Guides (Mar 2026)
+
+The v0.1.0 release shipped with a README, two example entities, and three methodology docs. The gap was tutorial content -- a step-by-step guide for someone who has never used CaF. The SDK had all the APIs, but no walkthrough showing how to go from `npm install` to a working entity.
+
+Two docs were added to close this gap:
+
+**docs/tutorial.md** -- A 7-step guide that walks through building an entity from scratch: installing the SDK, creating the mind directory, defining an EntityConfig, adding multiple layers with contextual loading, plugging the composed prompt into an LLM client (Claude example), designing through exclusion, and running Arena tests. Covers every API surface the SDK exposes in the order a new user would encounter them.
+
+**docs/cookbook.md** -- 9 patterns plus anti-patterns, each self-contained with working code:
+- Multi-context entities (different behavior per situation)
+- Section extraction (partial file loading by heading)
+- Deriving production units from a golden sample
+- Dynamic context selection at runtime
+- Inspecting and debugging what gets loaded
+- File-level layer definitions
+- Targeted Arena tests (single probe, single category)
+- Minimal viable entity (the smallest useful CaF entity)
+- Multiple entities in one project
+
+The anti-patterns section documents the three most common mistakes: loading everything, mixing CaF with inline prompt engineering, and copying configs without running the design process.
+
+**What remains:** Video walkthroughs (screencasts showing the build process visually) and the Substack article series expanding the research paper into a multi-part series. These are content production tasks that require recording/publishing infrastructure, not code changes.
+
 ## Key Dates
 
 - **Feb 2026** -- "Consciousness as Filesystem" paper written
 - **Feb 2026** -- Internal implementation (private repo, 49 files, 20 tests)
 - **Mar 12, 2026** -- Open-source SDK published on GitHub and npm
 - **Mar 16, 2026** -- Preconscious pipeline work begins (feat/preconscious-pipeline)
+- **Mar 20, 2026** -- Tutorial guide and cookbook patterns added (docs/)

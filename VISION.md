@@ -26,7 +26,7 @@ Provide a principled, open-source SDK for giving AI entities persistent, structu
    Published as `consciousness-framework` on npm. Apache 2.0 license. Zero external dependencies beyond Node.js `fs`. Importable as ESM with full TypeScript types.
 
 6. **Documentation & Examples** -- PARTIAL
-   README covers concepts, quick start, and API surface. Example entity configs included (writing-assistant, customer-support). Missing: tutorial/guide content, cookbook patterns, video walkthroughs, Substack article series beyond the initial paper.
+   README covers concepts, quick start, and API surface. Example entity configs included (writing-assistant, customer-support). Tutorial guide walks through building a first entity end-to-end (install, mind directory, config, contextual loading, LLM integration, Arena testing). Cookbook covers 9 patterns (multi-context, section extraction, deriving production units, dynamic context, inspection/debugging, file-level layers, targeted Arena tests, minimal entity, multi-entity projects) plus anti-patterns. Three methodology docs formalize design approaches (golden sample pattern, inversion-first, subset design guide). Missing: video walkthroughs, Substack article series beyond the initial paper.
 
 ---
 

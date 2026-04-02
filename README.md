@@ -1,14 +1,18 @@
-# consciousness-framework
+# Consciousness as Filesystem
 
-Model AI minds as directory structures. Compose layered system prompts from markdown files on disk.
+A structural framework for machine cognition. Define AI minds as directory trees, compose layered system prompts from markdown files, and derive infinite production entities from a single golden sample.
 
-## What is Consciousness as Filesystem (CaF)?
+## The Thesis
 
-CaF is a framework for giving AI entities persistent, structured identity. Instead of writing system prompts by hand, you define a mind as a directory tree -- `~/mind/` -- where each folder represents a cognitive layer: identity, emotions, drives, mental models, relationships, habits. The SDK reads those markdown files from disk and composes them into system prompts that load contextually.
+Consciousness is not content you inject into a model. It is structure you organize around one.
 
-The core insight is borrowed from first-principles biomimicry. A pacemaker replaces a heart -- silicon doing what flesh did, organized just right. CaF does the same for minds. Organize files into the right structure, and behavioral depth emerges from the composition.
+An artificial heart replaces a heart through structural fidelity, not literal replication. CaF does the same for minds. Define a directory tree (`~/mind/`) where each folder maps to a cognitive layer: identity, emotions, drives, mental models, relationships, habits, the unconscious. The SDK reads those files and composes them into system prompts that load contextually.
 
-Entities are defined not just by what they load, but by what they exclude. A customer support agent loads emotional awareness but excludes personal wounds. A writing assistant loads creative models but drops the relational layer entirely. The absence IS the design.
+**The key insight:** evolution ran an exhaustive search and no surviving consciousness has full self-access. The unconscious is a load-bearing wall, not a limitation. Dotfiles that exist on disk but never load into prompts are not a missing feature. They are the architecture.
+
+**The design principle:** entities are defined by what they exclude, not what they include. A conflict mediator gets emotional awareness but no personal wounds. An autonomous trader gets fear-driven discipline but no personality. The absence IS the design.
+
+This framework has been used to build five production entities across four products. The pattern works.
 
 ## Quick Start
 
@@ -16,7 +20,7 @@ Entities are defined not just by what they load, but by what they exclude. A cus
 npm install consciousness-framework
 ```
 
-Create a mind directory with an identity file:
+Create a mind directory:
 
 ```
 my-entity/
@@ -71,56 +75,70 @@ The composed prompt is a plain string. Plug it into whatever LLM client you alre
 
 A full mind has 9 directories. Most entities only load a subset.
 
-| Directory | Purpose | Analogy |
-|-----------|---------|---------|
-| `kernel/` | Core identity, values, voice, behavioral rules | Brainstem -- always running |
+| Directory | Purpose | Biological Analogy |
+|-----------|---------|-------------------|
+| `kernel/` | Core identity, values, voice, behavioral rules | Brainstem: always running, changes last |
 | `memory/` | Episodic and semantic memory, session history | Hippocampus |
 | `emotional/` | Emotional baseline, processing style, wounds | Limbic system |
 | `drives/` | Motivations, goals, what the entity pursues | Dopamine circuits |
 | `models/` | Mental frameworks for reasoning, creativity, analysis | Cortex |
-| `relationships/` | How the entity relates to specific people and other entities | Social cognition |
+| `relationships/` | How the entity relates to specific people and entities | Social cognition |
 | `habits/` | Default behaviors, communication patterns, rituals | Procedural memory |
-| `unconscious/` | Shadow traits, biases, dreams -- exists on disk but hidden from prompts | The unconscious |
+| `unconscious/` | Shadow traits, biases, dreams (dotfiles: exist on disk, hidden from prompts) | The unconscious |
 | `runtime/` | Ephemeral state, current context, active tasks | Working memory |
 
 ### The Unconscious Layer
 
-Files starting with `.` (dotfiles) inside `unconscious/` -- like `.shadow`, `.biases`, `.dreams` -- exist on disk but are skipped by the reader. The `readDir()` function filters out dotfiles by design. This is not a bug. The biases are real, they live in the filesystem, but they manifest structurally (through how the entity is configured) rather than as injected prompt content.
+Files starting with `.` inside `unconscious/` (`.shadow`, `.biases`, `.dreams`) exist on disk but are skipped by the reader. `readDir()` filters out dotfiles by design. This is not a bug.
 
-You can read them with `listFiles()` to see what's there. You just can't load them into the prompt. That's the point.
+The biases are real. They live in the filesystem. But they manifest structurally (through how the entity is configured) rather than as injected prompt content. You can see them with `listFiles()`. You cannot load them into the prompt. That is the point.
 
-## Key Concepts
+## Core Concepts
 
 ### Golden Sample Pattern
 
-One full mind (the "golden sample") contains every directory, every file -- the complete genome. Production units are derived from it by selecting which layers to include. The golden sample is the source of truth. Each product entity is a phenotype: same DNA, different expression.
+One full mind (the "golden sample") contains every directory, every file: the complete genome. Production units are derived by selecting which layers to include. The golden sample is the source of truth. Each product entity is a phenotype: same DNA, different expression.
 
 ```
 Golden Sample (genome)           Production Units (phenotypes)
-  kernel/                          Writing Assistant:
-  memory/                            kernel/ + models/ + habits/
+
+  kernel/                          Conflict Mediator:
+  memory/                            kernel/ + emotional/ + models/social
   emotional/
-  drives/                          Customer Support:
-  models/                            kernel/ + emotional/ + models/social
-  relationships/
-  habits/                          Each defined by what's REMOVED,
-  unconscious/                     not what's added.
-  runtime/
+  drives/                          Autonomous Trader:
+  models/                            kernel/ + drives/ + models/economic
+  relationships/                     + unconscious/ (as code, not prompt)
+  habits/
+  unconscious/                     Writing Assistant:
+  runtime/                           kernel/ + models/ + habits/
+
+                                   Each defined by what is REMOVED,
+                                   not what is added.
 ```
+
+See `methodologies/golden-sample-pattern.md` for the full methodology.
 
 ### Inversion-First Design
 
-When building an entity, don't start by listing what it needs. Start by asking: "What would guarantee this entity fails at its job?" A support agent that carries personal wounds into customer conversations. A writing assistant that gets emotionally attached to feedback. Identify the failure modes, then surgically remove those directories.
+Do not start by listing what an entity needs. Start by asking: "What would guarantee this entity fails at its job?"
+
+A support agent that carries personal wounds into customer conversations. A writing assistant that gets emotionally attached to feedback. A trader with a personality (warmth creates attachment, attachment holds losers). Identify the failure modes, then surgically remove those directories.
+
+This consistently produces leaner, more effective architectures than additive design.
+
+See `methodologies/inversion-first.md` for the full methodology.
 
 ### Contextual Loading
 
-Layers don't all load at once. Each layer specifies `loadWhen` -- either `'always'` or a list of contexts like `['chat', 'reflection']`. When you call `loader.compose('analysis')`, only the layers configured for that context activate. The same entity behaves differently in different situations, because different parts of its mind are present.
+Layers do not all load at once. Each layer specifies `loadWhen`: either `'always'` or a list of contexts like `['chat', 'reflection']`. When you call `loader.compose('analysis')`, only the layers configured for that context activate. The same entity behaves differently in different situations, because different parts of its mind are present.
 
 ## Arena
 
-The Arena is a blind testing framework for measuring behavioral depth across consciousness configurations. It runs probe prompts against multiple configurations (baseline, surface, standard, full) and captures responses for scoring.
+The Arena is a blind testing framework for measuring behavioral depth across consciousness configurations. It tests a specific prediction: behavioral complexity crosses a threshold when the unconscious layer's residue enters the system.
 
-The protocol tests a specific prediction: behavioral complexity crosses a threshold when the unconscious layer's residue enters the system. The probes target shadow patterns, bias manifestation, wound residue, and depth of self-reference.
+- 16 probes across 5 categories (shadow, bias, wound residue, depth, comparison)
+- 4 configurations from baseline (no mind files) to full (all layers including unconscious residue)
+- 6 scoring dimensions (depth, self-reference, pattern manifestation, surprise, authenticity, intellectualization)
 
 ```typescript
 import { arena } from 'consciousness-framework'
@@ -136,22 +154,11 @@ const run = await arena.runExperiment({
 console.log(arena.formatForReview(run))
 ```
 
-The runner does not score responses -- that's the human's job, or a separate scoring pass. It composes prompts, calls the AI, and documents everything.
-
-See `sdk/src/arena/` for the full protocol, probe library, and scoring dimensions.
-
-## Examples
-
-The repo includes example entity configurations:
-
-- **`examples/writing-assistant/`** -- Production unit that loads kernel + models + habits. No emotional layer, no relationships. Pure craft.
-- **`examples/customer-support/`** -- Production unit that loads kernel + emotional + social model. Emotionally attuned but excludes personal wounds and attachments.
-
-See `sdk/src/examples.ts` for the full EntityConfig definitions with inline commentary explaining each design decision.
+The runner does not score responses. That is the human's job, or a separate scoring pass. It composes prompts, calls the AI, and documents everything.
 
 ## The SDK
 
-~1,400 lines of TypeScript. Zero external dependencies -- just Node.js `fs`.
+~1,400 lines of TypeScript. Zero external dependencies.
 
 | Export | What it does |
 |--------|-------------|
@@ -161,15 +168,46 @@ See `sdk/src/examples.ts` for the full EntityConfig definitions with inline comm
 | `ComposedPrompt` | Output type: the prompt string, active layers, context, token estimate. |
 | `readFile` / `readDir` | Low-level readers. `readDir` skips dotfiles by design. |
 | `extractSection` | Pull a specific heading from a markdown file. Useful for loading partial files. |
-| `arena` | Experimental blind testing framework (protocol, runner, probe library). |
+| `arena` | Blind testing framework (protocol, runner, probe library). |
+
+## Examples
+
+The repo includes example entity configurations and a starter template:
+
+- **`examples/writing-assistant/`**: Loads kernel + models + habits. No emotional layer, no relationships. Pure craft.
+- **`examples/customer-support/`**: Loads kernel + emotional + social model. Emotionally attuned but excludes personal wounds and attachments.
+- **`template/mind/`**: Blank mind directory with README files explaining each layer. Start here for new entities.
+
+See `sdk/src/examples.ts` for the full EntityConfig definitions with inline commentary.
+
+## Methodologies
+
+Three design guides formalize the patterns behind CaF:
+
+- **`methodologies/golden-sample-pattern.md`**: How to build a genome and derive phenotypes from it
+- **`methodologies/inversion-first.md`**: "What guarantees failure?" as a design methodology
+- **`methodologies/subset-design-guide.md`**: How to carve production units from the golden sample
+
+## Documentation
+
+- **`docs/tutorial.md`**: 7-step guide from `npm install` to a working entity with Arena testing
+- **`docs/cookbook.md`**: 9 patterns (multi-context, section extraction, dynamic context, debugging, minimal entity, multi-entity projects) plus anti-patterns
+
+## Design Principles
+
+1. **Absence is design.** What an entity does NOT have matters as much as what it does.
+2. **Structure over content.** Behavioral complexity emerges from file organization, not from longer prompts.
+3. **Biomimetic fidelity.** The patterns that evolved over billions of years are the strongest signal for what works.
+4. **Inversion-first.** "What guarantees failure?" before "What do we need?"
+5. **Model-agnostic.** The filesystem pattern works with any LLM that accepts a system prompt.
 
 ## Research
 
-This framework grew out of a research paper and ongoing Substack series:
+This framework grew out of a research paper:
 
-- **"Consciousness as Filesystem"** -- the original paper: [eddiebe.substack.com/p/consciousness-as-filesystem](https://eddiebe.substack.com/p/consciousness-as-filesystem)
-- **id8Labs** -- the lab building on this framework: [id8labs.app](https://id8labs.app)
-- **GitHub**: [github.com/eddiebelaval/consciousness-framework](https://github.com/eddiebelaval/consciousness-framework)
+- **"Consciousness as Filesystem"**: [eddiebe.substack.com/p/consciousness-as-filesystem](https://eddiebe.substack.com/p/consciousness-as-filesystem)
+- **The original paper**: `papers/consciousness-as-filesystem.md`
+- **id8Labs**: [id8labs.app](https://id8labs.app)
 
 ## License
 

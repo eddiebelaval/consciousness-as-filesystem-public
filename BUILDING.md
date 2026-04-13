@@ -2,7 +2,7 @@
 
 > From a research paper to a published SDK -- how CaF became code.
 
-Last updated: 2026-03-18
+Last updated: 2026-04-13
 
 ---
 
@@ -66,6 +66,12 @@ The anti-patterns section documents the three most common mistakes: loading ever
 
 **What remains:** Video walkthroughs (screencasts showing the build process visually) and the Substack article series expanding the research paper into a multi-part series. These are content production tasks that require recording/publishing infrastructure, not code changes.
 
+## README Refresh (Apr 2026)
+
+The README was rewritten to lead with the CaF thesis and design principles rather than dry SDK documentation. Added production context (five entities across four products), expanded golden sample examples to include trader and mentor phenotypes, added inversion-first rationale, and linked to the methodology docs and documentation guides. The SDK API reference was preserved in full.
+
+This was a documentation quality improvement, not a code change. Pillar 6 (Documentation & Examples) status is unchanged -- the remaining gaps are content production tasks (video walkthroughs, Substack article series) that require recording and publishing infrastructure.
+
 ## Key Dates
 
 - **Feb 2026** -- "Consciousness as Filesystem" paper written
@@ -73,3 +79,4 @@ The anti-patterns section documents the three most common mistakes: loading ever
 - **Mar 12, 2026** -- Open-source SDK published on GitHub and npm
 - **Mar 16, 2026** -- Preconscious pipeline work begins (feat/preconscious-pipeline)
 - **Mar 20, 2026** -- Tutorial guide and cookbook patterns added (docs/)
+- **Apr 2, 2026** -- README rewritten with stronger thesis and production context

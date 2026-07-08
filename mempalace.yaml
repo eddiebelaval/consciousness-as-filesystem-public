@@ -1,0 +1,20 @@
+wing: consciousness_framework
+rooms:
+- name: research
+  description: Files from papers/
+- name: template
+  description: Files from template/
+- name: spec
+  description: Files from spec/
+- name: methodologies
+  description: Files from methodologies/
+- name: documentation
+  description: Files from docs/
+- name: sdk
+  description: Files from sdk/
+- name: examples
+  description: Files from examples/
+- name: arena
+  description: Files from arena/
+- name: general
+  description: Files that don't fit other rooms

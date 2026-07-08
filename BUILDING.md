@@ -2,7 +2,7 @@
 
 > From a research paper to a published SDK -- how CaF became code.
 
-Last updated: 2026-04-13
+Last updated: 2026-07-08
 
 ---
 
@@ -65,6 +65,18 @@ Two docs were added to close this gap:
 The anti-patterns section documents the three most common mistakes: loading everything, mixing CaF with inline prompt engineering, and copying configs without running the design process.
 
 **What remains:** Video walkthroughs (screencasts showing the build process visually) and the Substack article series expanding the research paper into a multi-part series. These are content production tasks that require recording/publishing infrastructure, not code changes.
+
+## Documentation & Examples — Pre-Production Artifacts (Jul 2026)
+
+The two remaining Pillar 6 gaps — video walkthroughs and the Substack series — were stuck on the wrong bottleneck. The blocker was framed as "requires recording/publishing infrastructure," but the actual hard part of both is the blank page: what to demo, in what order, saying what. The recording software and the Substack editor were never the constraint.
+
+This HEAL session shipped the pre-production artifacts that remove that bottleneck, both grounded in the shipped API (`ConsciousnessLoader`, `EntityConfig`, `arena`) so recording and drafting are read-and-run, not design-from-scratch:
+
+**docs/video-walkthroughs.md** — Five recordable screencast scripts (3–8 min each): the 3-minute thesis trailer, the build-your-first-entity walkthrough (mirrors `tutorial.md` on camera), contextual loading & exclusion, the golden sample pattern, and Arena testing. Each script has timestamped beats with `[SCREEN]`/`[NARRATION]` cues and copy-pasteable commands, plus a recording checklist and publishing plan. A video's first shippable slice is the storyboard it follows — that is what this file is.
+
+**docs/article-series.md** — A six-part Substack series plan that expands the original paper: per-part hooks, spines, key points, and the repo doc each part links to. Parts 1–5 map one-to-one to the video episodes so each article embeds its screencast; part 6 is the production retrospective. Includes an editorial production checklist.
+
+**Why this counts as progress and what is honest about it:** these are scripts and outlines, not recorded videos or published articles. Pillar 6 stays PARTIAL. But the gap moved from "no plan exists" to "ready to record / ready to draft" — the genuine first slice of the video-walkthrough milestone, delivered in-repo where it stays anchored to the code it describes. Recording and publishing remain the final step, and Pillar 6 should only move toward REALIZED as videos go live and articles publish. The docs themselves say this explicitly so no one mistakes the scripts for shipped content.
 
 ## README Refresh (Apr 2026)
 
